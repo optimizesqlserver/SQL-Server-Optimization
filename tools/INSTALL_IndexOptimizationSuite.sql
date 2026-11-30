@@ -5831,7 +5831,7 @@ BEGIN
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
                     -- Get recommendation details
-                    SELECT @RebuildRecAdvantage = IndexAdvantage, @RebuildRecImpact = Impact,
+                    SELECT @RebuildRecAdvantage = IndexAdvantage, @RebuildRecImpact = PercentImprovement,
                            @RebuildRecKeyCols = KeyColumns, @RebuildRecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @RebuildRecID
@@ -5847,7 +5847,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '    -- Rec ' + CAST(@RebuildRecCounter AS VARCHAR(10)) + ':' + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '    -- Idx Adv: ' + CAST(@RebuildRecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@RebuildRecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@RebuildRecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     SET @ScriptText = @ScriptText + '    -- Key Columns: (' + @RebuildRecKeyCols + ')' + CHAR(13) + CHAR(10);
 
                     IF @RebuildRecIncludeCols IS NOT NULL
@@ -5963,7 +5963,7 @@ BEGIN
 
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
-                    SELECT @ExtDisRecAdvantage = IndexAdvantage, @ExtDisRecImpact = Impact,
+                    SELECT @ExtDisRecAdvantage = IndexAdvantage, @ExtDisRecImpact = PercentImprovement,
                            @ExtDisRecKeyCols = KeyColumns, @ExtDisRecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @ExtDisRecID AND DatabaseName = @DBName;
@@ -5975,7 +5975,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '    -- Rec ' + CAST(@ExtDisRecCounter AS VARCHAR(10)) + ':' + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '    -- Idx Adv: ' + CAST(@ExtDisRecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@ExtDisRecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@ExtDisRecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     SET @ScriptText = @ScriptText + '    -- Key Columns: (' + @ExtDisRecKeyCols + ')' + CHAR(13) + CHAR(10);
 
                     IF @ExtDisRecIncludeCols IS NOT NULL
@@ -6121,7 +6121,7 @@ BEGIN
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
                     -- Get recommendation details
-                    SELECT @ExtendRecAdvantage = IndexAdvantage, @ExtendRecImpact = Impact,
+                    SELECT @ExtendRecAdvantage = IndexAdvantage, @ExtendRecImpact = PercentImprovement,
                            @ExtendRecKeyCols = KeyColumns, @ExtendRecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @ExtendRecID
@@ -6137,7 +6137,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '    -- Rec ' + CAST(@ExtendRecCounter AS VARCHAR(10)) + ':' + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '    -- Idx Adv: ' + CAST(@ExtendRecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@ExtendRecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@ExtendRecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     SET @ScriptText = @ScriptText + '    -- Key Columns: (' + @ExtendRecKeyCols + ')' + CHAR(13) + CHAR(10);
 
                     IF @ExtendRecIncludeCols IS NOT NULL
@@ -6520,7 +6520,7 @@ BEGIN
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
                     -- Get recommendation details
-                    SELECT @RecAdvantage = IndexAdvantage, @RecImpact = Impact,
+                    SELECT @RecAdvantage = IndexAdvantage, @RecImpact = PercentImprovement,
                            @RecKeyCols = KeyColumns, @RecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @RecID
@@ -6538,7 +6538,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '-- Include Columns: ' + @RecIncludeCols + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '-- Idx Adv: ' + CAST(@RecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@RecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@RecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     -- No blank line between recommendations - only after last one
 
                     SET @RecCounter = @RecCounter + 1;
@@ -6597,7 +6597,7 @@ BEGIN
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
                     -- Get recommendation details
-                    SELECT @PrefixRecAdvantage = IndexAdvantage, @PrefixRecImpact = Impact,
+                    SELECT @PrefixRecAdvantage = IndexAdvantage, @PrefixRecImpact = PercentImprovement,
                            @PrefixRecKeyCols = KeyColumns, @PrefixRecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @PrefixRecID
@@ -6615,7 +6615,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '-- Include Columns: ' + @PrefixRecIncludeCols + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '-- Idx Adv: ' + CAST(@PrefixRecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@PrefixRecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@PrefixRecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     SET @ScriptText = @ScriptText + '-- ' + CHAR(13) + CHAR(10);
 
                     SET @PrefixRecCounter = @PrefixRecCounter + 1;
@@ -6736,7 +6736,7 @@ BEGIN
                 WHILE @@FETCH_STATUS = 0
                 BEGIN
                     -- Get recommendation details
-                    SELECT @CreateRecAdvantage = IndexAdvantage, @CreateRecImpact = Impact,
+                    SELECT @CreateRecAdvantage = IndexAdvantage, @CreateRecImpact = PercentImprovement,
                            @CreateRecKeyCols = KeyColumns, @CreateRecIncludeCols = IncludedColumns
                     FROM optimize.IndexRecommendations
                     WHERE RecommendationID = @CreateRecID
@@ -6752,7 +6752,7 @@ BEGIN
                         SET @ScriptText = @ScriptText + '    -- Rec ' + CAST(@CreateRecCounter AS VARCHAR(10)) + ':' + CHAR(13) + CHAR(10);
 
                     SET @ScriptText = @ScriptText + '    -- Idx Adv: ' + CAST(@CreateRecAdvantage AS VARCHAR(20)) +
-                                      ' (Impact: ' + CAST(@CreateRecImpact AS VARCHAR(20)) + ')' + CHAR(13) + CHAR(10);
+                                      ' | Avg User Impact: ' + ISNULL(CAST(@CreateRecImpact AS VARCHAR(20)) + '%', 'n/a') + CHAR(13) + CHAR(10);
                     SET @ScriptText = @ScriptText + '    -- Key Columns: (' + @CreateRecKeyCols + ')' + CHAR(13) + CHAR(10);
 
                     IF @CreateRecIncludeCols IS NOT NULL
@@ -7135,7 +7135,7 @@ BEGIN
         included_columns AS IncludedColumns,
         user_seeks,
         user_scans,
-        CAST((avg_user_impact * 100) AS DECIMAL(10,2)) AS PercentImprovement,
+        CAST(avg_user_impact AS DECIMAL(10,2)) AS PercentImprovement,
         avg_total_user_cost,
         Impact
     FROM MissingIndexStats
@@ -11319,6 +11319,8 @@ CREATE OR ALTER PROCEDURE optimize.sp_IndexOptimizationSuite
     @Action              VARCHAR(10)    = 'DISABLE',
     @MinUpdateCount      BIGINT         = 1000,
     @MinObservDays       INT            = 7,
+    @MinIndexAdvantage   DECIMAL(18,2)  = 2500.0,  -- Missing Index: minimum index advantage
+    @MinAvgUserImpact    DECIMAL(18,2)  = 99.0,    -- Missing Index: minimum avg user impact %
     @CombinedOutput      BIT            = 0
 AS
 BEGIN
@@ -11542,8 +11544,8 @@ BEGIN
             EXEC optimize.sp_LoadDataFromServer
                 @ServerName        = @@SERVERNAME,
                 @Databases         = @Databases,
-                @MinIndexAdvantage = 2500.0,
-                @MinAvgUserImpact  = 99.0;
+                @MinIndexAdvantage = @MinIndexAdvantage,
+                @MinAvgUserImpact  = @MinAvgUserImpact;
 
             EXEC optimize.sp_AnalyzeIndexStrategies;
 
@@ -12465,19 +12467,23 @@ BEGIN
         -- Count runnable findings (not commented out by @RunnableUnder)
         IF @ActiveThreshold IS NOT NULL
         BEGIN
-            -- Duplicate Index: REDUNDANT/DUPLICATE always runnable (DROPs), COMBINE runnable if below threshold
+            -- Duplicate Index: runnable if NOT commented out by threshold (mirrors script generation logic)
             IF @RunDuplicateIndex = 1 AND OBJECT_ID('optimize.IndexOptimizationResults', 'U') IS NOT NULL
                 SELECT @CombinedRunnableCount = @CombinedRunnableCount + COUNT(*)
                 FROM optimize.IndexOptimizationResults
                 WHERE ResolvedDate IS NULL AND DatabaseName IN (SELECT DatabaseName FROM #AllTables)
-                  AND (ActionType <> 'COMBINE' OR ISNULL(EstimatedSizeGB, 0) < @ActiveThreshold);
+                  AND NOT (
+                    CASE WHEN ISNULL(Index1SizeKB, 0) > ISNULL(Index2SizeKB, 0) THEN ISNULL(Index1SizeKB, 0) ELSE ISNULL(Index2SizeKB, 0) END
+                      >= CAST(@ActiveThreshold * 1048576 AS BIGINT)
+                    OR ISNULL(EstimatedSizeGB, 0) >= @ActiveThreshold
+                  );
 
-            -- Key Lookup: runnable if estimated size below threshold
+            -- Key Lookup: runnable if NOT commented out by threshold (mirrors script generation logic)
             IF @RunKeyLookup = 1 AND OBJECT_ID('optimize.KeyLookupResults', 'U') IS NOT NULL
                 SELECT @CombinedRunnableCount = @CombinedRunnableCount + COUNT(*)
                 FROM optimize.KeyLookupResults
                 WHERE ResolvedDate IS NULL AND DatabaseName IN (SELECT DatabaseName FROM #AllTables)
-                  AND (ISNULL(EstimatedSizeGB, 0) < @ActiveThreshold OR (EstimatedSizeGB IS NULL AND ISNULL(NCIndexSizeKB, 0) < CAST(@ActiveThreshold * 1048576 AS BIGINT)));
+                  AND NOT (ISNULL(EstimatedSizeGB, 0) >= @ActiveThreshold OR (EstimatedSizeGB IS NULL AND ISNULL(NCIndexSizeKB, 0) >= CAST(@ActiveThreshold * 1048576 AS BIGINT)));
 
             -- Unused Index: always runnable (DISABLE/DROP)
             IF @RunUnusedIndex = 1 AND OBJECT_ID('optimize.UnusedIndexResults', 'U') IS NOT NULL
